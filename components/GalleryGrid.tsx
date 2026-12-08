@@ -68,7 +68,7 @@ export function GalleryGrid({
               type="button"
               aria-pressed={selected}
               onClick={() => setActiveFilter(filter.id)}
-              className={`px-4 py-2 rounded-full font-label text-label-sm uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`px-4 py-2 rounded-full font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 variant === "page" ? "px-5 py-2.5" : ""
               } ${
                 selected
@@ -123,10 +123,10 @@ export function GalleryGrid({
                   alt={item.imageAlt}
                   fill
                   sizes={variant === "home" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
-                  className="object-cover transition-transform duration-700 ease-subtle group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-subtle"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/60 to-transparent flex flex-col justify-end p-6 sm:p-8">
-                  <span className="font-label text-label-sm text-accent-light uppercase mb-1">
+                  <span className="font-label text-label-sm text-accent-light mb-1">
                     {label}
                   </span>
                   <span
@@ -200,7 +200,7 @@ export function GalleryGrid({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-light text-forest-deep font-label text-label-lg uppercase hover:bg-champagne whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-light text-forest-deep font-label text-label-lg hover:bg-champagne whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <Icon name="chat" />
                 {business.cta.enquireSetup}

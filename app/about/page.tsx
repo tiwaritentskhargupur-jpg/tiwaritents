@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 export const metadata: Metadata = {
   title: business.seo.pages.about.title,
   description: business.seo.pages.about.description,
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {
@@ -23,7 +24,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <span className="font-label text-label-sm uppercase text-accent block">
+              <span className="font-label text-label-sm text-accent block">
                 {page.storyEyebrow}
               </span>
               <h2 className="font-headline text-display-lg-mobile md:text-headline-lg lg:text-display-lg text-forest-dark font-bold leading-tight text-balance">
@@ -89,6 +90,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {business.testimonialsSection.items.length > 0 ? (
       <section className="py-20 lg:py-28 bg-ivory-light border-b border-border-soft">
         <div className="max-w-7xl mx-auto px-6">
           <SectionHeading
@@ -114,6 +116,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      ) : null}
 
       <section className="py-16 bg-forest-dark text-ivory-light">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">

@@ -5,6 +5,7 @@ import { LegalPage } from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: business.seo.pages.privacy.title,
   description: business.seo.pages.privacy.description,
+  alternates: { canonical: "/privacy/" },
 };
 
 export default function PrivacyPage() {

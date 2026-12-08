@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 export const metadata: Metadata = {
   title: business.seo.pages.contact.title,
   description: business.seo.pages.contact.description,
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

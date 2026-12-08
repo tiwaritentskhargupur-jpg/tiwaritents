@@ -8,18 +8,24 @@ export function JsonLd() {
     description: business.description,
     image: `${business.siteUrl}${business.hero.image}`,
     telephone: business.phoneDisplay,
-    email: business.email,
+    founder: business.owner,
+    foundingDate: String(business.since),
+    hasMap: business.mapsUrl,
     url: business.siteUrl,
-    priceRange: business.priceRange,
-    openingHours: business.openingHoursSchema,
+    alternateName: ["Tiwari Tent House", "तिवारी टेंट हाउस"],
+    makesOffer: business.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service.imageAlt, alternateName: service.cardTitle },
+    })),
     address: {
       "@type": "PostalAddress",
       streetAddress: business.addressLine,
-      addressLocality: business.city,
+      addressLocality: "Khargupur",
+      addressRegion: business.region,
+      postalCode: business.postalCode,
       addressCountry: business.countryCode,
     },
-    areaServed: business.city,
-    sameAs: business.social.map((link) => link.href),
+    areaServed: ["Khargupur", "Gonda"],
   };
 
   return (

@@ -49,7 +49,7 @@ export function EnquiryForm({
   return (
     <div id="enquiry-form" className={cardClass}>
       <div className="mb-8">
-        <span className="font-label text-label-sm uppercase text-accent mb-1 block">
+        <span className="font-label text-label-sm text-accent mb-1 block">
           {copy.eyebrow}
         </span>
         <h2 className="font-headline text-headline-lg text-forest-dark font-bold">
@@ -154,7 +154,7 @@ export function EnquiryForm({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-label text-label-sm uppercase text-accent-light hover:text-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                  className="inline-flex items-center gap-2 font-label text-label-sm text-accent-light hover:text-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
                 >
                   <Icon name="chat" />
                   {business.cta.enquireWhatsapp}
@@ -166,7 +166,7 @@ export function EnquiryForm({
 
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-forest-dark text-on-primary font-label text-label-lg uppercase transition-colors duration-300 ease-subtle hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-forest-dark text-on-primary font-label text-label-lg transition-colors duration-300 ease-subtle hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {business.cta.submitEnquiry}
           <Icon name="arrow_forward" />

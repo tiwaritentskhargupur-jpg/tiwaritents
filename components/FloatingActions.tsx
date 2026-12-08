@@ -2,30 +2,29 @@ import { business } from "@/site.config";
 import { phoneHref, whatsappHref } from "@/lib/links";
 import { Icon } from "./Icon";
 
+// Phones get a full-width bar; larger screens get floating buttons.
 export function FloatingActions() {
   return (
     <aside
       aria-label={business.cta.quickContact}
-      className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"
+      className="fixed z-50 inset-x-0 bottom-0 flex gap-3 border-t border-border-soft bg-ivory-light p-3 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:flex-col sm:items-end sm:border-0 sm:bg-transparent sm:p-0"
     >
       <a
         href={phoneHref()}
         aria-label={business.cta.callAria}
-        title={business.cta.callNow}
-        className="flex items-center justify-center w-12 h-12 rounded-full bg-forest-dark text-ivory-light border border-accent/40 shadow-lg hover:bg-forest-deep hover:scale-105 transition-all duration-300 ease-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="flex items-center justify-center gap-2 flex-1 sm:flex-none h-12 sm:w-12 rounded-full bg-forest-dark text-ivory-light font-label text-label-lg shadow-lg hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Icon name="call" />
+        <span className="sm:hidden">{business.cta.callNow}</span>
       </a>
       <a
         href={whatsappHref(business.whatsappMessages.floating)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={business.cta.whatsappAria}
-        title={business.cta.enquireWhatsapp}
-        className="flex items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-accent-light text-forest-deep font-label text-label-lg border border-accent/30 shadow-xl hover:bg-champagne hover:scale-105 transition-all duration-300 ease-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
+        className="flex items-center justify-center gap-2 flex-[2] sm:flex-none h-12 sm:px-6 rounded-full bg-whatsapp-green text-charcoal font-label text-label-lg shadow-xl hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
       >
-        <Icon name="chat" className="text-forest-deep" />
-        <span className="hidden sm:inline">{business.cta.enquireWhatsapp}</span>
+        <Icon name="chat" />
+        {business.cta.whatsappBar}
       </a>
     </aside>
   );

@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 export const metadata: Metadata = {
   title: business.seo.pages.gallery.title,
   description: business.seo.pages.gallery.description,
+  alternates: { canonical: "/gallery/" },
 };
 
 export default function GalleryPage() {

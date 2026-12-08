@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, PT_Sans } from "next/font/google";
+import { Cormorant_Garamond, Noto_Sans_Devanagari, PT_Sans } from "next/font/google";
 import { business } from "@/site.config";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Footer } from "@/components/Footer";
@@ -19,6 +19,13 @@ const ptSans = PT_Sans({
   subsets: ["latin"],
   weight: ["400", "700"],
   variable: "--font-pt-sans",
+  display: "swap",
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "700"],
+  variable: "--font-devanagari",
   display: "swap",
 });
 
@@ -50,8 +57,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${cormorant.variable} ${ptSans.variable} scroll-smooth`}
+      lang="en-IN"
+      className={`${cormorant.variable} ${ptSans.variable} ${devanagari.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-ivory-light text-charcoal font-body antialiased selection:bg-accent-light selection:text-forest-deep">
         <JsonLd />

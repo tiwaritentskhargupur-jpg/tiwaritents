@@ -17,7 +17,7 @@ export function SectionHeading({
   return (
     <div className={`${wrap} mb-16`}>
       <span
-        className={`font-label text-label-sm uppercase mb-2 block ${
+        className={`font-label text-label-sm mb-2 block ${
           tone === "dark" ? "text-accent-light" : "text-accent"
         }`}
       >

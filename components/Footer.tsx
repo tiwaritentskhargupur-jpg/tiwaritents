@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { business } from "@/site.config";
-import { addressLine, emailHref, phoneHref, whatsappHref } from "@/lib/links";
+import { addressLine, phoneHref, whatsappHref } from "@/lib/links";
 
 export function Footer() {
   const footerServices = business.services.filter((service) => service.showInFooter);
@@ -99,15 +99,6 @@ export function Footer() {
                   className="hover:text-accent-light transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {business.whatsappDisplay}
-                </a>
-              </p>
-              <p>
-                {business.footer.emailPrefix}{" "}
-                <a
-                  href={emailHref()}
-                  className="hover:text-accent-light transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  {business.email}
                 </a>
               </p>
               <p className="text-accent-light">{business.hoursShort}</p>

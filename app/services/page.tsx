@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 export const metadata: Metadata = {
   title: business.seo.pages.services.title,
   description: business.seo.pages.services.description,
+  alternates: { canonical: "/services/" },
 };
 
 export default function ServicesPage() {
@@ -51,7 +52,7 @@ export default function ServicesPage() {
                     flipped ? "order-2 lg:order-1" : ""
                   }`}
                 >
-                  <span className="font-label text-label-sm uppercase text-accent block">
+                  <span className="font-label text-label-sm text-accent block">
                     {detail.eyebrow}
                   </span>
                   <h2 className="font-headline text-headline-lg text-forest-dark font-bold">
@@ -74,7 +75,7 @@ export default function ServicesPage() {
                         href={whatsappHref(detail.enquireMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 font-label text-label-lg text-accent hover:text-forest-dark uppercase transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="inline-flex items-center gap-2 font-label text-label-lg text-accent hover:text-forest-dark transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         {detail.enquireLabel}
                         <Icon name="arrow_forward" />
@@ -82,7 +83,7 @@ export default function ServicesPage() {
                     ) : (
                       <Link
                         href="/contact#enquiry-form"
-                        className="inline-flex items-center gap-2 font-label text-label-lg text-accent hover:text-forest-dark uppercase transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="inline-flex items-center gap-2 font-label text-label-lg text-accent hover:text-forest-dark transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         {detail.enquireLabel}
                         <Icon name="arrow_forward" />
@@ -96,6 +97,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {business.packagesSection.items.length > 0 ? (
       <section className="py-20 lg:py-28 bg-beige-subtle">
         <div className="max-w-7xl mx-auto px-6">
           <SectionHeading
@@ -109,7 +111,7 @@ export default function ServicesPage() {
                 key={item.id}
                 className="p-8 rounded-lg bg-ivory-light border border-border-soft flex flex-col"
               >
-                <p className="font-label text-label-sm uppercase text-accent">{item.guests}</p>
+                <p className="font-label text-label-sm text-accent">{item.guests}</p>
                 <h3 className="font-headline text-headline-md text-forest-dark font-bold mt-3">
                   {item.name}
                 </h3>
@@ -131,7 +133,7 @@ export default function ServicesPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 font-label text-label-lg text-accent hover:text-forest-dark uppercase transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="mt-8 inline-flex items-center gap-2 font-label text-label-lg text-accent hover:text-forest-dark transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {item.enquireLabel}
                   <Icon name="arrow_forward" />
@@ -141,6 +143,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      ) : null}
     </>
   );
 }

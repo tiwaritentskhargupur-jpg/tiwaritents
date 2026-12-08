@@ -5,6 +5,7 @@ import { LegalPage } from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: business.seo.pages.terms.title,
   description: business.seo.pages.terms.description,
+  alternates: { canonical: "/terms/" },
 };
 
 export default function TermsPage() {

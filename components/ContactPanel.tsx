@@ -40,7 +40,7 @@ export function ContactPanel({ tone }: { tone: "home" | "contact" }) {
       label: tone === "home" ? labels.hoursLabel : labels.hoursLabelAlt,
       value: business.hours,
     },
-  ];
+  ].filter((row) => row.value);
 
   return (
     <div className="space-y-8">

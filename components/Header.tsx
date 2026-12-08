@@ -24,7 +24,7 @@ export function Header() {
           href="/"
           className="flex items-center gap-3 group rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent min-w-0"
         >
-          <span className="w-12 h-12 shrink-0 rounded-full bg-forest-deep flex items-center justify-center border border-accent/40 shadow-sm transition-transform duration-300 ease-subtle group-hover:scale-105">
+          <span className="w-12 h-12 shrink-0 rounded-full bg-forest-deep flex items-center justify-center border border-accent/40 shadow-sm transition-transform duration-300 ease-subtle">
             <span className="font-headline text-headline-xs font-bold text-accent-light">
               {business.monogram}
             </span>
@@ -33,7 +33,7 @@ export function Header() {
             <span className="font-headline text-headline-xs sm:text-headline-sm text-forest-dark tracking-wide font-bold group-hover:text-accent transition-colors truncate">
               {business.name}
             </span>
-            <span className="hidden sm:block font-label text-label-sm uppercase text-charcoal-muted">
+            <span className="hidden sm:block font-label text-label-sm text-charcoal-muted">
               {business.tagline}
             </span>
           </span>
@@ -68,7 +68,7 @@ export function Header() {
           </a>
           <Link
             href="/contact#enquiry-form"
-            className="inline-flex items-center justify-center px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-forest-dark text-on-primary font-label text-label-sm sm:text-label-lg uppercase transition-colors duration-300 ease-subtle hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex items-center justify-center px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-forest-dark text-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-300 ease-subtle hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="sm:hidden">{business.cta.getQuoteShort}</span>
             <span className="hidden sm:inline">{business.cta.getQuote}</span>

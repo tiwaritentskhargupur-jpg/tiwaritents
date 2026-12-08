@@ -16,7 +16,7 @@ export function PageHero({
           align === "center" ? "max-w-3xl text-center" : "max-w-7xl"
         }`}
       >
-        <span className="inline-block px-4 py-1.5 rounded-full border border-accent-light/40 bg-forest-dark/80 text-accent-light font-label text-label-sm uppercase mb-4">
+        <span className="inline-block px-4 py-1.5 rounded-full border border-accent-light/40 bg-forest-dark/80 text-accent-light font-label text-label-sm mb-4">
           {eyebrow}
         </span>
         <h1 className="font-headline text-display-xl-mobile md:text-display-lg lg:text-display-xl font-bold max-w-3xl mb-6 text-balance">
