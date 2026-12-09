@@ -69,7 +69,7 @@ export default function AboutPage() {
             title={page.pillarsTitle}
             intro={page.pillarsIntro}
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="festive grid grid-cols-1 md:grid-cols-3 gap-8">
             {page.pillars.map((pillar) => (
               <article
                 key={pillar.title}
@@ -98,7 +98,7 @@ export default function AboutPage() {
             title={business.testimonialsSection.title}
             intro={business.testimonialsSection.intro}
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="festive grid grid-cols-1 md:grid-cols-3 gap-8">
             {business.testimonialsSection.items.map((item) => (
               <figure
                 key={item.name}

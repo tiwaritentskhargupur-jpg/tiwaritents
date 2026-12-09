@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { business } from "@/site.config";
+import { withBase } from "@/lib/assetPath";
 import { addressLine, phoneHref, whatsappHref } from "@/lib/links";
 
 export function Footer() {
@@ -11,11 +12,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-full bg-forest-dark flex items-center justify-center border border-accent/40">
-                <span className="font-headline text-headline-xs font-bold text-accent-light">
-                  {business.monogram}
-                </span>
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={withBase("/logo-mark.svg")} alt="" width={40} height={40} className="w-10 h-10 shrink-0" />
               <span className="font-headline text-headline-sm text-ivory-light font-bold">
                 {business.name}
               </span>

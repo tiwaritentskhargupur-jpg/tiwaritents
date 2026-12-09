@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { business } from "@/site.config";
+import { withBase } from "@/lib/assetPath";
 import { phoneHref } from "@/lib/links";
 import { Icon } from "./Icon";
 
@@ -19,16 +20,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-ivory-light/95 border-b border-border-soft backdrop-blur-sm">
+      <div className="hidden md:flex justify-center gap-8 bg-forest-deep py-2 font-body text-body-sm text-ivory-light">
+        <a href={`tel:${business.phoneTel}`} className="hover:text-accent-light">Call: {business.phoneDisplay}</a>
+        <span>{business.addressLine}, {business.city}</span>
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
         <Link
           href="/"
           className="flex items-center gap-3 group rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent min-w-0"
         >
-          <span className="w-12 h-12 shrink-0 rounded-full bg-forest-deep flex items-center justify-center border border-accent/40 shadow-sm transition-transform duration-300 ease-subtle">
-            <span className="font-headline text-headline-xs font-bold text-accent-light">
-              {business.monogram}
-            </span>
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={withBase("/logo-mark.svg")} alt="" width={48} height={48} className="w-12 h-12 shrink-0" />
           <span className="flex flex-col min-w-0">
             <span className="font-headline text-headline-xs sm:text-headline-sm text-forest-dark tracking-wide font-bold group-hover:text-accent transition-colors truncate">
               {business.name}
@@ -68,7 +70,7 @@ export function Header() {
           </a>
           <Link
             href="/contact#enquiry-form"
-            className="inline-flex items-center justify-center px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-forest-dark text-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-300 ease-subtle hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="hidden sm:inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-forest-dark text-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-300 ease-subtle hover:bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="sm:hidden">{business.cta.getQuoteShort}</span>
             <span className="hidden sm:inline">{business.cta.getQuote}</span>
@@ -114,6 +116,7 @@ export function Header() {
           </ul>
         </nav>
       ) : null}
+      <div className="toran" aria-hidden="true" />
     </header>
   );
 }

@@ -105,7 +105,7 @@ export default function ServicesPage() {
             title={business.packagesSection.title}
             intro={business.packagesSection.intro}
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="festive grid grid-cols-1 md:grid-cols-3 gap-8">
             {business.packagesSection.items.map((item) => (
               <article
                 key={item.id}

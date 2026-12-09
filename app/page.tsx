@@ -21,44 +21,35 @@ export default function HomePage() {
     <>
       <section
         id="hero"
-        className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden bg-forest-deep"
+        className="relative min-h-[88svh] flex items-center justify-center overflow-hidden bg-forest-deep"
       >
         <div className="absolute inset-0">
-          <div className="relative h-full w-full">
-          <Photo
-            src={business.hero.image}
-            alt={business.hero.imageAlt}
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-transparent to-transparent opacity-85" />
+          {[business.hero.image, "/images/floral-stage.jpg", "/images/light-corridor.jpg"].map((src, index) => (
+            <div key={src} className="slide absolute inset-0" aria-hidden={index > 0}>
+              <Photo
+                src={src}
+                alt={index === 0 ? business.hero.imageAlt : ""}
+                priority={index === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/70 via-forest-deep/55 to-forest-deep/90" />
         </div>
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 py-24 text-center lg:text-left flex flex-col items-center lg:items-start">
-          <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent-light/40 bg-forest-dark/80 text-accent-light font-label text-label-sm mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-light" />
-            {business.hero.eyebrow}
-          </p>
-          <h1 className="font-headline text-display-xl-mobile md:text-display-lg lg:text-display-xl text-ivory-light font-bold max-w-3xl leading-tight mb-6 text-balance">
-            {business.hero.title}
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center">
+          <p className="ornament font-label text-label-lg text-accent-light mb-6">{business.hero.eyebrow}</p>
+          <h1 className="font-headline text-[40px] leading-[1.15] md:text-[64px] lg:text-[76px] text-ivory-light font-semibold mb-6 text-balance">
+            {business.hero.title.split(" in ")[0]}
+            <em className="block text-accent-light font-medium">in {business.hero.title.split(" in ")[1]}</em>
           </h1>
-          <p className="font-body text-body-lg text-ivory-light/90 max-w-2xl leading-relaxed mb-10 text-pretty">
+          <p className="font-body text-body-lg text-ivory-light/90 max-w-2xl mb-10 text-pretty">
             {business.hero.subtitle}
           </p>
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <ButtonLink
-              href={whatsappHref(business.whatsappMessages.plan)}
-              variant="gold"
-              className="w-full sm:w-auto"
-            >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <ButtonLink href={whatsappHref(business.whatsappMessages.plan)} variant="gold" className="w-full sm:w-auto">
               <Icon name="chat" />
               {business.cta.planEvent}
-            </ButtonLink>
-            <ButtonLink href={phoneHref()} variant="ghost" className="w-full sm:w-auto">
-              <Icon name="call" />
-              {business.cta.callNow}
             </ButtonLink>
             <ButtonLink href="#portfolio" variant="ghost" className="w-full sm:w-auto">
               {business.cta.exploreWork}
@@ -66,6 +57,19 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <dl className="bg-festive text-center text-ivory-light grid grid-cols-3 gap-2 px-4 py-8">
+        {[
+          [String(business.since), "Serving since"],
+          [String(business.services.length), "Services in one place"],
+          ["Gonda", "Khargupur and nearby"],
+        ].map(([value, label]) => (
+          <div key={label} className="flex flex-col-reverse justify-start">
+            <dt className="font-body text-body-sm text-ivory-light/85">{label}</dt>
+            <dd className="font-headline text-headline-md md:text-display-lg text-accent-light font-bold">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
       <section id="about" className="py-20 lg:py-28 bg-ivory-light border-b border-border-soft">
         <div className="max-w-7xl mx-auto px-6">
@@ -136,29 +140,24 @@ export default function HomePage() {
             title={business.servicesIntro.title}
             intro={business.servicesIntro.intro}
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {homeServices.map((service) => (
-              <article
+              <Link
                 key={service.id}
-                className="group bg-ivory-light border border-border-soft rounded-lg overflow-hidden transition-colors duration-300 ease-subtle hover:border-accent hover:shadow-md flex flex-col"
+                href="/services"
+                className="group relative block aspect-[4/5] overflow-hidden rounded-t-[160px] rounded-b-xl border-4 border-white shadow-lg bg-forest-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <div className="relative h-56 overflow-hidden bg-forest-deep">
-                  <Photo
-                    src={service.image}
-                    alt={service.imageAlt}
-                    sizes="(min-width: 1024px) 25vw, 100vw"
-                    className="object-cover transition-transform duration-300 ease-subtle"
-                  />
+                <Photo
+                  src={service.image}
+                  alt={service.imageAlt}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 ease-subtle group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-deep via-forest-deep/80 to-transparent px-5 pb-6 pt-24 text-center text-ivory-light">
+                  <h3 className="font-headline text-headline-md font-bold text-accent-light">{service.cardTitle}</h3>
+                  <p className="font-body text-body-sm text-ivory-light/90 mt-1">{service.cardSummary}</p>
                 </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="font-headline text-headline-xs text-forest-dark group-hover:text-accent transition-colors mb-2 font-bold">
-                    {service.cardTitle}
-                  </h3>
-                  <p className="font-body text-body-sm text-charcoal-muted leading-relaxed flex-grow">
-                    {service.cardSummary}
-                  </p>
-                </div>
-              </article>
+              </Link>
             ))}
           </div>
           <div className="mt-12 p-6 rounded-lg bg-ivory-light border border-border-soft flex flex-wrap items-center justify-between gap-4">
@@ -237,7 +236,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-forest-deep text-ivory-light border-b border-border-dark">
+      <section className="py-20 lg:py-28 bg-festive text-ivory-light border-b border-border-dark">
         <div className="max-w-7xl mx-auto px-6">
           <SectionHeading
             eyebrow={business.promises.eyebrow}
@@ -271,7 +270,7 @@ export default function HomePage() {
             title={business.steps.title}
             intro={business.steps.intro}
           />
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <ol className="festive grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {business.steps.items.map((step) => (
               <li
                 key={step.number}

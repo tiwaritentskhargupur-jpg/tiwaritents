@@ -10,7 +10,7 @@ export function PageHero({
   align?: "center" | "left";
 }) {
   return (
-    <section className="relative py-20 lg:py-28 bg-forest-deep text-ivory-light border-b border-border-dark overflow-hidden">
+    <section className="relative py-20 lg:py-28 bg-festive text-ivory-light border-b border-border-dark overflow-hidden">
       <div
         className={`relative z-10 mx-auto px-6 ${
           align === "center" ? "max-w-3xl text-center" : "max-w-7xl"

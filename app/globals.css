@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-accent: #a4480f;
-  --color-accent-light: #ffd66b;
+  --color-accent: #c2185b;
+  --color-accent-light: #ffd54a;
   --color-whatsapp-green: #1ebe5d;
-  --color-champagne: #d4af37;
-  --color-gold-light: #f3e7c4;
-  --color-forest-deep: #3d0a12;
-  --color-forest-dark: #6e1423;
-  --color-beige-subtle: #fcf3e6;
-  --color-ivory-light: #fffaf3;
+  --color-champagne: #f5a623;
+  --color-gold-light: #ffe9a8;
+  --color-forest-deep: #34093f;
+  --color-forest-dark: #6b1156;
+  --color-beige-subtle: #fff0e6;
+  --color-ivory-light: #fffbf6;
   --color-charcoal: #242523;
   --color-charcoal-muted: #555753;
-  --color-border-soft: #efdcc4;
-  --color-border-dark: #7d2a36;
+  --color-border-soft: #f5d5d2;
+  --color-border-dark: #93367a;
   --color-on-primary: #ffffff;
 
   --font-display: var(--font-cormorant), var(--font-devanagari), "Times New Roman", serif;
@@ -116,3 +116,29 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Festive colours */
+.toran {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #f57c00 0 28px, #ffd54a 28px 56px, #c2185b 56px 84px, #00897b 84px 112px);
+}
+
+.festive > * { --tone: #c2185b; border-top: 5px solid var(--tone); background: color-mix(in srgb, var(--tone) 8%, white); }
+.festive > :nth-child(6n + 2) { --tone: #e65100; }
+.festive > :nth-child(6n + 3) { --tone: #00796b; }
+.festive > :nth-child(6n + 4) { --tone: #6a1b9a; }
+.festive > :nth-child(6n + 5) { --tone: #b8860b; }
+.festive > :nth-child(6n) { --tone: #1565c0; }
+.festive h3, .festive li > span { color: var(--tone); }
+
+.bg-festive { background: linear-gradient(135deg, #34093f 0%, #6b1156 55%, #a3154f 100%); }
+
+/* Hero slideshow */
+.slide { opacity: 0; animation: slide 18s linear -1.2s infinite; }
+.slide:first-child { opacity: 1; }
+.slide:nth-child(2) { animation-delay: -13.2s; }
+.slide:nth-child(3) { animation-delay: -7.2s; }
+@keyframes slide { 0% { opacity: 0; } 6%, 33% { opacity: 1; } 40%, 100% { opacity: 0; } }
+
+.ornament { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.ornament::before, .ornament::after { content: ""; width: 32px; height: 1px; background: currentColor; }
