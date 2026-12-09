@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
-// TEMPORARY: lets the site work at <user>.github.io/tiwaritents/ before the custom
-// domain is connected. REMOVE this line (set to "") once the custom domain is live.
-const BASE_PATH = "/tiwaritents";
+// Site is served from the custom domain root, so no base path.
+const BASE_PATH = "";
 
 const nextConfig: NextConfig = {
   basePath: BASE_PATH,

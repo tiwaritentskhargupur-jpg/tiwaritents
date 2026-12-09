@@ -120,7 +120,7 @@ export const business = {
   hoursShort: "Call us to book your wedding",
   openingHoursSchema: "",
   priceRange: "",
-  siteUrl: "https://tiwaritentskhargupur-jpg.github.io/tiwaritents",
+  siteUrl: "https://tiwaritentsandevents.in",
   mapsUrl: "https://share.google/FtZjsBLD2owjzCx0R",
   mapEmbedUrl: "https://maps.google.com/maps?q=Tiwari%20Tents%20%26%20Events%2C%20Khargupur%2C%20Gonda%20271204&z=14&output=embed",
   social: [] as SocialLink[],
