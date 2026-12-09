@@ -119,6 +119,17 @@ export function Footer() {
             ))}
           </ul>
         </div>
+        <p className="pt-4 text-center font-body text-body-sm text-ivory-light/60">
+          Website by{" "}
+          <a
+            href="https://ontoweb.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent-light hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            ontoweb.in
+          </a>
+        </p>
       </div>
     </footer>
   );
